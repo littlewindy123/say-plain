@@ -1,4 +1,4 @@
 interface:
-  display_name: "Gemini 讲人话"
+  display_name: "说人话 · SayPlain"
   short_description: "用自己的 Gemini 网页解释技术回答，同屏查看 Codex 原文和 Gemini 第一次完整回复"
-  default_prompt: "启动 $gemini-plain-language，用公开样例试一次，给我原回答和 Gemini 的第一份完整回复。"
+  default_prompt: "启动 SayPlain（$gemini-plain-language），用公开样例试一次，给我原回答和 Gemini 的第一份完整回复。"

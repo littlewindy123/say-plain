@@ -1,18 +1,12 @@
-# Gemini 讲人话 · 用 Gemini 网页端读懂 Codex 技术回答
+# 说人话 · SayPlain
 
-这是一个让 Gemini 用大白话解释 GPT 回答的 Codex Skill。用 Codex 写代码或排查问题时，它把技术回答交给你自己登录的 Gemini 网页端。在同一条回复里，你会先看到 Codex 原回答，再看到 Gemini 第一次写完的完整解释。
+![说人话 SayPlain，深蓝和琥珀色的两层对话气泡](assets/sayplain-cover.webp)
 
-Gemini Plain Language is a Codex Skill that sends technical replies to your own logged-in Gemini web session and appends Gemini’s first complete plain-language explanation below the original. No Gemini API key is required.
+**让你自己的 Gemini 网页把 Codex 的技术回答讲成大白话。** 在同一条回复里，先看 Codex 原回答，再看 Gemini 第一次写完的完整解释。
 
-## 对照示例
+SayPlain is a Codex Skill that shows a technical reply and its plain-language explanation together, using your own signed-in Gemini web session. No Gemini API key is required.
 
-**Codex 原回答**
-
-> 报表已同步，金额一致性尚未核验。
-
-**Gemini 网页端解释（示例）**
-
-> 数据已经同步过去了，但两边金额到底能不能对上、有没有差错，目前还没有核对。
+[安装与启动](#安装与启动) · [看一组对照](#对照示例) · [常见问题](#常见问题)
 
 ## 安装与启动
 
@@ -21,32 +15,49 @@ Gemini Plain Language is a Codex Skill that sends technical replies to your own 
 **在 Codex 对话框里发送这句话安装。**
 
 ~~~text
-用 $skill-installer 安装 https://github.com/littlewindy123/gemini-plain-language-skill/tree/main/skills/gemini-plain-language
+用 $skill-installer 安装 https://github.com/littlewindy123/say-plain/tree/main/skills/gemini-plain-language
 ~~~
 
 **安装后的下一轮对话，发送这句话启动。**
 
 ~~~text
-启动 Gemini 讲人话
+启动 SayPlain
 ~~~
 
-也可以直接点名 `$gemini-plain-language`。首次使用时，按网页提示登录自己的 Gemini 账号。默认只试跑一次，会用上面那句“报表已同步，金额一致性尚未核验。”做演示。看到原句和下方紧跟的网页解释，就说明启动成功。
+你也可以说“启动说人话”。老用户可以继续用原来的“启动 Gemini 讲人话”或 `$gemini-plain-language`。首次使用时，按网页提示登录自己的 Gemini 账号。默认只试跑一次。看到示例原句和下方紧跟的网页解释，就说明启动成功。
 
 ### 其他安装方式
 
 支持 Agent Skills 的其他客户端也可以安装。要自动收发，还需要客户端能操作已登录的 Gemini 网页。用命令行安装时，在安装工具里选择目标客户端即可。[安装工具说明](https://github.com/vercel-labs/skills)
 
 ~~~bash
-npx skills add littlewindy123/gemini-plain-language-skill --skill gemini-plain-language
+npx skills add littlewindy123/say-plain --skill gemini-plain-language
 ~~~
 
-也可以下载最新 ZIP，将解压得到的 `gemini-plain-language` 文件夹放入客户端的技能目录。[下载技能 ZIP](https://github.com/littlewindy123/gemini-plain-language-skill/releases/latest/download/gemini-plain-language.zip)
+也可以下载最新 ZIP，将解压得到的 `gemini-plain-language` 文件夹放入客户端的技能目录。[下载技能 ZIP](https://github.com/littlewindy123/say-plain/releases/latest/download/gemini-plain-language.zip)
+
+## 对照示例
+
+![同一条回复中的 Codex 原回答和 Gemini 大白话示例](assets/reply-example.webp)
+
+<details>
+<summary>查看或复制图中的文字</summary>
+
+**Codex 原回答**
+
+> 报表已同步，金额一致性尚未核验。
+
+**Gemini 大白话（示例）**
+
+> 报表已经同步了。两边的金额还没核对。
+
+</details>
 
 ## 日常指令
 
 | 想做什么 | 在聊天里说 |
 | --- | --- |
-| 临时解释刚收到的回答 | `用 Gemini 讲人话解释你刚才的回答` |
+| 临时解释刚收到的回答 | `用 SayPlain 解释你刚才的回答` |
 | 以后每轮都附上大白话解释 | `开启每轮翻译` |
 | 仅在当前项目自动翻译 | `只在这个项目开启每轮翻译` |
 | 跳过当前这一轮 | `这轮不用翻译` |
@@ -74,4 +85,4 @@ npx skills add littlewindy123/gemini-plain-language-skill --skill gemini-plain-l
 
 Codex 会完整保留原回答，并在下方说明这一轮为什么没取到 Gemini 的解释。
 
-[查看版本发布记录](https://github.com/littlewindy123/gemini-plain-language-skill/releases)
+[查看版本发布记录](https://github.com/littlewindy123/say-plain/releases)
