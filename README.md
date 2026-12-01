@@ -1,37 +1,41 @@
 # Gemini 讲人话
 
-让 Gemini 网页把 Codex 的技术回答再讲一遍。你在同一条回复里可以对照原回答和通俗版。适用于能操作网页的 Codex 桌面端，使用你已登录的 Gemini 账号。
+在同一条回复里，上面看助手原回答，下面看 **Gemini 网页第一次返回的完整解释**。Gemini 写多长就展示多长。每个人用自己的 Gemini 账号。以下步骤适用于能操作网页的 Codex 桌面端。
 
-**输出示例**
+## 第一次怎么启动
 
-> **Codex 原回答**
->
-> 报表已同步，金额一致性尚未核验。
->
-> **Gemini 通俗版**
->
-> 报表已经拿到了。里面的钱数对不对，还没和原始账单对过。
-
-## 安装和试用
-
-在 Codex 里发送下面这句话，安装本版本。
+**第一步，在 Codex 聊天里粘贴这句话安装。**
 
 ```text
-用 $skill-installer 安装 https://github.com/littlewindy123/gemini-plain-language-skill/tree/v0.1.0/skills/gemini-plain-language
+用 $skill-installer 安装 https://github.com/littlewindy123/gemini-plain-language-skill/tree/main/skills/gemini-plain-language
 ```
 
-在 Codex 侧边栏打开 Gemini 网页并登录。下一轮可以这样试用。
+**第二步，安装后的下一轮发送这句话。**
 
 ```text
-用 $gemini-plain-language 解释你刚才的回答，把原文和 Gemini 的通俗版一起给我。
+启动 Gemini 讲人话
 ```
 
-默认选择 **Hydrogen，思考级别“高”**。你可以说“这轮用网页当前选的模型”，也可以直接指定网页提供的其他模型或档位。使用侧栏网页无需自建浏览器扩展或配置 API 密钥。
+助手会打开 Gemini 网页。第一次使用时，按网页提示登录你自己的账号，已经登录就直接复用。它用“报表已同步，金额一致性尚未核验。”做一次演示。看到原句和 **Gemini 原版回复** 同时出现，就启动成功了。也可以直接点名 `$gemini-plain-language`。
 
-## 每一轮都用
+## 日常怎么用
 
-希望所有项目都生效时，把下面这段写进个人 `AGENTS.md`。只想用于一个项目，就写进该项目的 `AGENTS.md`。这段规则同时说明了你同意发给 Gemini 的内容。
+| 你在聊天里说 | 会发生什么 |
+| --- | --- |
+| 用 Gemini 讲人话解释你刚才的回答 | 把那条回答交给 Gemini，再把两份原文一起带回来。 |
+| 开启每轮翻译 | 助手为你保存个人设置，以后每轮带上 Gemini 回复。也可以说“只在这个项目开启每轮翻译”。 |
+| 这轮用网页当前选的模型 | 使用你在 Gemini 网页所选的模型。默认偏好是 Hydrogen，思考级别“高”。 |
+| 这轮不用翻译 | 这次只看助手原回答。 |
+| 关闭每轮翻译 | 助手帮你关闭自动发送，仍可随时按次调用。 |
 
-> 每轮最终文字答复前使用 `$gemini-plain-language`。我同意把这轮必要的两三句项目背景和遮去凭据的原回答发给我已登录的 Gemini 网页，默认用 Hydrogen 的高思考等级。先展示 Codex 原回答，再展示 Gemini 通俗版。我说“这轮不用翻译”时跳过。
+点击安装只会添加技能。“开启每轮翻译”表示同意把本轮必要的两三句项目背景和遮去凭据的原回答发给 Gemini。网页掉线、超时或指定模型不可用时，仍然给你原回答，并写明这一轮为什么没有译文。如果你的账号没有 Hydrogen 高，可以用“按网页当前模型启动”试用。
 
-启用后，在新聊天里照常提问即可。要长期关闭，移除上面这条个人或项目规则。网页掉线、指定模型不可用或等待超时时，仍会显示 Codex 原回答，并在译文位置说明原因。
+## 其他安装方式
+
+使用支持 Agent Skills 的其他助手时，可用通用安装命令选择目标客户端。自动收发还需要该客户端能操作你已登录的 Gemini 网页。实际验证过的浏览器是 Codex 桌面端的侧边栏。[安装工具说明](https://github.com/vercel-labs/skills)
+
+```sh
+npx skills add littlewindy123/gemini-plain-language-skill --skill gemini-plain-language
+```
+
+也可以[下载技能 ZIP](https://github.com/littlewindy123/gemini-plain-language-skill/releases/latest/download/gemini-plain-language.zip)，将解压得到的 `gemini-plain-language` 文件夹放入客户端的技能目录。

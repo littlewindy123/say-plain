@@ -1,4 +1,4 @@
 interface:
   display_name: "Gemini 讲人话"
-  short_description: "用已登录的 Gemini 网页把 Codex 的技术回答讲成日常中文，同时展示原文和译文"
-  default_prompt: "用 $gemini-plain-language 把本轮回答发给 Gemini 网页解释，先给我原回答，再给我通俗版。"
+  short_description: "用自己的 Gemini 网页解释技术回答，同屏查看 Codex 原文和 Gemini 第一次完整回复"
+  default_prompt: "启动 $gemini-plain-language，用公开样例试一次，给我原回答和 Gemini 的第一份完整回复。"
